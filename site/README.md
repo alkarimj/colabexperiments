@@ -16,14 +16,14 @@ Videos: paste a YouTube, Vimeo or Figma link into any *video* field. To host you
 
 ## One-time setup
 
-1. **Firebase project.** In the [Firebase console](https://console.firebase.google.com), create a project and open **Hosting**. If its ID is not `alkarimjadavji`, change `site/.firebaserc`.
+1. **Firebase project.** The site deploys to the Firebase project `alkarimjportfolio-90c8f` (set in `site/.firebaserc`). In the [Firebase console](https://console.firebase.google.com), open that project and click **Build → Hosting → Get started** once.
 2. **Connect GitHub.** From the `site` folder on a computer with Node.js, run:
    ```
    npm install -g firebase-tools
    firebase login
    firebase init hosting:github
    ```
-   Answer: repository `alkarimj/colabexperiments`; build script `npm ci && npm run build`; deploy on merge to `main`: **yes**.
+   Answer: repository `alkarimj/Karim-protfolio`; build script `npm ci && npm run build`; deploy on merge to `main`: **yes**.
    The command adds a secret called `FIREBASE_SERVICE_ACCOUNT_<PROJECT_ID>` to GitHub and writes its own workflow files.
    Keep the two workflows already in `.github/workflows/` (they build from the `site/` folder), and either rename the secret to
    `FIREBASE_SERVICE_ACCOUNT` or change that name in both workflow files. Delete the duplicate workflows the command creates.
