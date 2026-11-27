@@ -31,7 +31,13 @@ function localImage(url, slug) {
     fs.mkdirSync(path.dirname(backupFile), { recursive: true });
     execFileSync('curl', ['-sSfL', '--retry', '3', url, '-o', backupFile]);
   }
-  const name = clean(path.basename(backupFile));
+  let name = clean(path.basename(backupFile));
+  if (!/\.(png|jpe?g|gif|webp|svg)$/i.test(name)) {
+    // Some Squarespace uploads have no extension; add one from the file's signature.
+    const h = fs.readFileSync(backupFile).subarray(0, 12);
+    const ext = h.toString('ascii', 8, 12) === 'WEBP' ? 'webp' : h[0] === 0x89 ? 'png' : h[0] === 0xff ? 'jpg' : h.toString('ascii', 0, 3) === 'GIF' ? 'gif' : 'bin';
+    name += '.' + ext;
+  }
   const pub = `/images/work/${slug}/${name}`;
   fs.mkdirSync(path.dirname('public' + pub), { recursive: true });
   fs.copyFileSync(backupFile, 'public' + pub);

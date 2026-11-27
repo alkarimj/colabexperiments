@@ -36,7 +36,7 @@ legacyUrl: "/new-page"
 
 **Validation** - Initial concepts were verified internally with stakeholder feedback sessions as well as with developers outside the organization using poll and feedback sessions held on our loyal developer Slack channel. This was done through the use of prototypes to take users through a simulated workflow as well as by A/B testing of screen concepts
 
-![](/images/work/discovery/this-is-an-image-of-a-deletion-exploration)
+![](/images/work/discovery/this-is-an-image-of-a-deletion-exploration.webp)
 ![](/images/work/discovery/delete-exploration-2.png)
 ![](/images/work/discovery/delete-exploration-3.png)
 
