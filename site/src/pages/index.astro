@@ -55,15 +55,17 @@ const paragraphs = settings.about.split(/\n\s*\n/);
       <div>
         <p class="label muted">About</p>
         <h2 class="h2" id="about-title">{settings.aboutTitle}</h2>
-        <div class="portrait">
+        <div class="plate" aria-hidden={settings.portrait ? undefined : 'true'}>
           {settings.portrait
             ? <img src={settings.portrait} alt={`Portrait of ${settings.name}`} loading="lazy" />
-            : <div class="shape sun" aria-hidden="true"></div>}
+            : <div class="shape sun plate-sun"></div>}
+          <div class="shape ring plate-ring"></div>
+          <div class="plate-dots"></div>
         </div>
       </div>
       <div class="about-text">
         {paragraphs.map((p) => <p>{p}</p>)}
-        <ul class="skills label" aria-label="Skills">
+        <ul class="skills" aria-label="Skills">
           {settings.skills.map((s) => <li>{s}</li>)}
         </ul>
         {settings.resumeUrl && <p style="margin-top:32px"><a class="btn btn--ghost" href={settings.resumeUrl} target="_blank" rel="noopener">Download résumé <span class="arrow" aria-hidden="true">↗</span></a></p>}
