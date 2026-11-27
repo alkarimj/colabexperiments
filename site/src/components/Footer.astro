@@ -11,7 +11,6 @@ const year = new Date().getFullYear();
       <ul class="footer-links">
         <li><a href="/contact">Contact form →</a></li>
         {settings.links.map((l) => <li><a href={l.url} rel="me noopener" target="_blank">{l.label} ↗</a></li>)}
-        {settings.resumeUrl && <li><a href={settings.resumeUrl} target="_blank" rel="noopener">Resume ↗</a></li>}
       </ul>
       <span class="muted">© {year} {settings.name}</span>
     </div>

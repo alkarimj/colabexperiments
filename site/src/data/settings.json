@@ -2,7 +2,6 @@
   "name": "Alkarim Jadavji",
   "role": "Product designer & 3D creator",
   "spotColour": "acid",
-  "email": "alkarim.jadavji@gmail.com",
   "location": "",
   "heroLine1": "Product",
   "heroLine2": "Design & 3D",
@@ -20,8 +19,11 @@
     "English & Spanish"
   ],
   "portrait": "",
-  "resumeUrl": "https://drive.google.com/file/d/12l1bdVueGWpWOIxgrhhUD-SAG7zjrMbj/view?usp=sharing",
   "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/alkarimjadavji"
+    },
     {
       "label": "GitHub",
       "url": "https://github.com/alkarimj"

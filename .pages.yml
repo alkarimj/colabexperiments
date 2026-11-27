@@ -247,9 +247,6 @@ content:
             - { name: ultramarine, label: Ultramarine }
             - { name: pink, label: Fluoro pink }
             - { name: mono, label: Black & white }
-      - name: email
-        label: Contact email
-        type: string
       - name: location
         type: string
       - name: heroLine1
@@ -276,9 +273,6 @@ content:
         type: image
         options:
           media: images
-      - name: resumeUrl
-        label: Resume link
-        type: string
       - name: links
         label: Links
         type: object
@@ -289,6 +283,6 @@ content:
           - name: url
             type: string
       - name: formEndpoint
-        label: Contact form endpoint (optional)
-        description: Leave empty to send form messages through the visitor's email app.
+        label: Contact form endpoint
+        description: The form address from Formspree (looks like https://formspree.io/f/abcdwxyz). Messages are forwarded to the email you set up there, which never appears on the site.
         type: string

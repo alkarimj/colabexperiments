@@ -68,7 +68,6 @@ const paragraphs = settings.about.split(/\n\s*\n/);
         <ul class="skills" aria-label="Skills">
           {settings.skills.map((s) => <li>{s}</li>)}
         </ul>
-        {settings.resumeUrl && <p style="margin-top:32px"><a class="btn btn--ghost" href={settings.resumeUrl} target="_blank" rel="noopener">Download résumé <span class="arrow" aria-hidden="true">↗</span></a></p>}
       </div>
     </div>
   </section>

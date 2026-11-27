@@ -30,7 +30,7 @@ Videos: paste a YouTube, Vimeo or Figma link into any *video* field. To host you
 3. **Case-study password.** In GitHub, open the repository → **Settings → Secrets and variables → Actions → New repository secret**. Name it `CASE_STUDY_PASSWORD` and enter the password visitors should use. The site won't publish without it, so protected case studies can never go out unencrypted. To change the password later, update the secret and re-run the latest deploy under the **Actions** tab. Visitors then need the new password.
 4. **Pages CMS.** At app.pagescms.org, install the Pages CMS GitHub app on this repository. It reads `.pages.yml` at the repo root.
 5. **Domain.** In Firebase Hosting, click **Add custom domain**, add `www.alkarimjadavji.com` and `alkarimjadavji.com`, and copy the DNS records it gives you into your domain registrar.
-6. **Contact form (optional).** By default the form opens the visitor's email app. To receive messages without that step, create a free form at a service such as Formspree and paste its endpoint URL into **Site settings → Contact form endpoint**.
+6. **Contact form.** Create a free form at formspree.io (sign up with the email you want messages sent to), copy the form's endpoint (looks like `https://formspree.io/f/abcdwxyz`), and paste it into **Site settings → Contact form endpoint**. Your email address never appears on the site; until this is set, the form tells visitors to use LinkedIn.
 
 ## Password-protected case studies
 

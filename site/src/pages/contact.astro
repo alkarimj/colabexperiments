@@ -1,11 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import settings from '../data/settings.json';
-const links = [
-  settings.email && { label: 'Email', url: `mailto:${settings.email}`, note: settings.email },
-  ...settings.links.map((l) => ({ ...l, note: '↗' })),
-  settings.resumeUrl && { label: 'Résumé', url: settings.resumeUrl, note: '↗' },
-].filter(Boolean) as { label: string; url: string; note: string }[];
+const links = settings.links.map((l) => ({ ...l, note: '↗' }));
 ---
 <Base title="Contact" description={`Get in touch with ${settings.name}.`}>
   <section class="post-head wrap">
@@ -16,10 +12,10 @@ const links = [
     <div class="contact-grid">
       <ul class="contact-links">
         {links.map((l) => (
-          <li><a href={l.url} target={l.url.startsWith('mailto:') ? undefined : '_blank'} rel="noopener"><span>{l.label}</span><span class="label">{l.note}</span></a></li>
+          <li><a href={l.url} target="_blank" rel="noopener"><span>{l.label}</span><span class="label">{l.note}</span></a></li>
         ))}
       </ul>
-      <form class="form" id="contact-form" action={settings.formEndpoint || undefined} method="post" data-email={settings.email} novalidate>
+      <form class="form" id="contact-form" action={settings.formEndpoint || undefined} method="post" novalidate>
         <div class="field"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
         <div class="field"><label class="label" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
         <div class="field"><label class="label" for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
@@ -32,7 +28,8 @@ const links = [
 </Base>
 
 <script>
-  // With a form endpoint set (e.g. Formspree), post to it. Otherwise open the visitor's email app.
+  // Messages are sent to the form service set in Site settings → Contact form endpoint (e.g. Formspree).
+  // The email address they forward to lives in that service, never on this site.
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = form?.querySelector('.form-status') as HTMLElement | null;
   form?.addEventListener('submit', async (e) => {
@@ -42,11 +39,7 @@ const links = [
     if ((data.get('_gotcha') as string)?.length) return;
     const endpoint = form.getAttribute('action');
     if (!endpoint) {
-      const to = form.dataset.email || '';
-      const subject = `Hello from ${data.get('name')}`;
-      const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (status) status.textContent = 'Opening your email app…';
+      if (status) status.textContent = 'The contact form isn’t connected yet. Please reach me on LinkedIn for now.';
       return;
     }
     if (status) status.textContent = 'Sending…';
@@ -56,7 +49,7 @@ const links = [
       form.reset();
       if (status) status.textContent = 'Thanks — message sent.';
     } catch {
-      if (status) status.textContent = 'Something went wrong. Please email me directly.';
+      if (status) status.textContent = 'Something went wrong and your message wasn’t sent. Please try again, or reach me on LinkedIn.';
     }
   });
 </script>

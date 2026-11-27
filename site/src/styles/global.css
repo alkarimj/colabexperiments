@@ -82,6 +82,9 @@ a { color: inherit; }
 }
 .btn:hover { background: var(--spot); color: var(--on-spot); }
 .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+/* Over the hero artwork the ghost button gets a paper fill so it stays distinct from the sun */
+.hero .btn--ghost { background: var(--paper); color: var(--ink); }
+.hero .btn--ghost:hover { background: var(--spot); color: var(--on-spot); }
 .arrow { display: inline-block; transition: transform .25s var(--ease); }
 a:hover > .arrow, button:hover > .arrow { transform: translateX(4px); }
 
