@@ -9,6 +9,7 @@ import { getPosts, getHomeProjects } from '../lib/content';
 const projects = await getHomeProjects();
 const posts = (await getPosts()).slice(0, 5);
 const paragraphs = settings.about.split(/\n\s*\n/);
+const linkedin = settings.links.find((l) => /linkedin\.com/i.test(l.url));
 ---
 <Base>
   <section class="hero" aria-labelledby="hero-title">
@@ -68,6 +69,7 @@ const paragraphs = settings.about.split(/\n\s*\n/);
         <ul class="skills" aria-label="Skills">
           {settings.skills.map((s) => <li>{s}</li>)}
         </ul>
+        {linkedin && <p style="margin-top:32px"><a class="btn btn--ghost" href={linkedin.url} target="_blank" rel="noopener">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a></p>}
       </div>
     </div>
   </section>
