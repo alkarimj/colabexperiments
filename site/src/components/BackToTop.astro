@@ -1,0 +1,21 @@
+---
+// Floating "back to top" disc. Appears after the visitor scrolls down; also marks the header as scrolled.
+---
+<a class="to-top" href="#top" aria-label="Back to top" data-visible="false">
+  <span class="to-top-ring" aria-hidden="true"></span>
+  <span class="to-top-disc" aria-hidden="true">↑</span>
+</a>
+
+<script>
+  const btn = document.querySelector('.to-top') as HTMLElement | null;
+  const header = document.querySelector('.site-header') as HTMLElement | null;
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    btn?.setAttribute('data-visible', String(y > window.innerHeight * 0.8));
+    header?.classList.toggle('is-scrolled', y > 8);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+</script>

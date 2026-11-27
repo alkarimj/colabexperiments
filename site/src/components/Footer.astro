@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
     <p class="display talk"><a href="/contact">Let’s<br />talk.</a></p>
     <div class="footer-row label">
       <ul class="footer-links">
-        {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+        <li><a href="/contact">Contact form →</a></li>
         {settings.links.map((l) => <li><a href={l.url} rel="me noopener" target="_blank">{l.label} ↗</a></li>)}
         {settings.resumeUrl && <li><a href={settings.resumeUrl} target="_blank" rel="noopener">Resume ↗</a></li>}
       </ul>

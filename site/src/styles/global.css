@@ -88,8 +88,36 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(4px); }
 /* ==========================================================================
    Header
    ========================================================================== */
-.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 transparent; transition: box-shadow .3s;
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; transition: height .3s var(--ease); }
+.site-header.is-scrolled { box-shadow: 0 1px 0 rgb(11 11 11 / .12); }
+.site-header.is-scrolled .wrap { height: 56px; }
+
+/* Back-to-top disc: rises in once the visitor has scrolled down */
+.to-top {
+  position: fixed; z-index: 60; width: 56px; height: 56px;
+  right: calc(max(16px, env(safe-area-inset-right, 0px)) + 4px);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  text-decoration: none; color: var(--on-spot);
+  opacity: 0; transform: translateY(24px) scale(.8); pointer-events: none;
+  transition: opacity .35s var(--ease), transform .45s var(--ease);
+}
+.to-top[data-visible="true"] { opacity: 1; transform: none; pointer-events: auto; }
+.to-top-disc {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%;
+  background: var(--spot); box-shadow: inset 0 0 0 2px var(--ink), var(--shadow);
+  font: 700 22px/1 var(--font-mono);
+  transition: transform .3s var(--ease);
+}
+/* white + difference reads as dark on paper and light on the black Work section */
+.to-top-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; mix-blend-mode: difference; transform: translate(6px, -5px); transition: transform .35s var(--ease); }
+.to-top:hover .to-top-ring, .to-top:focus-visible .to-top-ring { transform: translate(0, 0); }
+.to-top:hover .to-top-disc, .to-top:focus-visible .to-top-disc { transform: translateY(-3px); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; font-size: 18px; }
 .brand-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--spot); box-shadow: inset 0 0 0 2px var(--ink); flex: none; }
 .nav { display: flex; gap: clamp(12px, 2.4vw, 28px); }

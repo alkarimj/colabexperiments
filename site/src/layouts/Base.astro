@@ -3,6 +3,7 @@ import '../styles/global.css';
 import settings from '../data/settings.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
 interface Props { title?: string; description?: string; image?: string; type?: string; noindex?: boolean }
 const { title, description = settings.heroIntro, image, type = 'website', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role}`;
@@ -30,12 +31,13 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <BackToTop />
   </body>
 </html>
