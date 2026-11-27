@@ -2,7 +2,6 @@
 title: "Learning and Teaching"
 date: 2017-09-07
 description: "One of the best parts of working on projects at different stages in their development means that the challenges and opportunities are varied and unique. I had the opportunity to…"
-cover: "/images/blog/learning-and-teaching/1699991941249.png"
 draft: false
 legacyUrl: "/blog-1/blog-post-title-three-lf73y"
 ---

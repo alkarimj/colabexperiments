@@ -2,7 +2,6 @@
 title: "You Make the Path, Part 1: The Setting"
 date: 2026-11-19
 description: "When I think about how I've developed as a designer over the years, there's been a sense of transition that now seems ever more expedited by the advent of AI. You are no longer…"
-cover: "/images/blog/you-make-the-path-part-1-the-setting/1795132902900.png"
 draft: false
 legacyUrl: "/blog-1/you-make-the-path-part-1-the-setting"
 ---

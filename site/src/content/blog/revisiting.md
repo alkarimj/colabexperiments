@@ -2,7 +2,6 @@
 title: "Revisiting"
 date: 2017-08-14
 description: "Unifying an experience in short timelines"
-cover: "/images/blog/revisiting/1699991791666.png"
 draft: true
 legacyUrl: "/blog-1/revisiting"
 ---

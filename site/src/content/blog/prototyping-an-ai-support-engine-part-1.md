@@ -2,7 +2,6 @@
 title: "Prototyping an AI support engine - Case study - Part 1"
 date: 2026-02-12
 description: "A hypothetical fast food chain “SubWay Express” operates 2,500+ locations nationwide with a mobile app used by 3.2 million active customers. Their customer support was drowning in…"
-cover: "/images/blog/prototyping-an-ai-support-engine-part-1/1770923457456.png"
 draft: false
 legacyUrl: "/blog-1/rethinking-customer-support-triage-with-ai-a-case-study-for-subway-express"
 ---

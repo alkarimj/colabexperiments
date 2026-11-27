@@ -111,7 +111,8 @@ for (const f of files) {
   const date = new Date(item.publishOn || item.addedOn).toISOString().slice(0, 10);
   let excerpt = cheerio.load(item.excerpt || '').text().replace(/\s+/g, ' ').trim();
   if (JUNK_EXCERPTS.includes(excerpt) || /^Photo by/i.test(excerpt)) excerpt = '';
-  const cover = item.assetUrl ? localiseImage(item.assetUrl, slug) : '';
+  // static1.squarespace.com asset URLs here are Squarespace's grey stand-in thumbnail, not a real cover.
+  const cover = item.assetUrl && !item.assetUrl.includes('static1.squarespace.com') ? localiseImage(item.assetUrl, slug) : '';
   const body = convertBody(item.body || '', slug);
   if (!excerpt) {
     const firstPara = body.split('\n\n').find((p) => /^[A-Za-z"“]/.test(p) && p.length > 60) || '';

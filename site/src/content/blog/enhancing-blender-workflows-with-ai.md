@@ -2,7 +2,6 @@
 title: "Enhancing Blender Workflows with AI"
 date: 2025-03-26
 description: "Feeling overwhelmed by Blender's complexity and the flood of new AI tools? You're not alone! 🤯 I've been experimenting with integrating AI into my workflow, and it's been a…"
-cover: "/images/blog/enhancing-blender-workflows-with-ai/1743004015188.png"
 draft: false
 legacyUrl: "/blog-1/enhancing-blender-workflows-with-ai"
 ---
