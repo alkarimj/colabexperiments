@@ -1,0 +1,280 @@
+# Pages CMS (https://app.pagescms.org) — the web editor for the portfolio.
+# Saving in the editor commits to GitHub; the GitHub Action then publishes to Firebase.
+
+media:
+  - name: images
+    label: Images
+    input: site/public/images
+    output: /images
+    rename: safe
+    categories: [image]
+  - name: media
+    label: Videos
+    input: site/public/media
+    output: /media
+    rename: safe
+    categories: [video, image]
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: site/src/content/blog
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: description
+        label: Short description
+        description: One or two sentences. Used in lists and link previews.
+        type: text
+      - name: cover
+        label: Cover image
+        type: image
+        options:
+          media: images
+          path: site/public/images/blog
+      - name: coverAlt
+        label: Cover image description (alt text)
+        type: string
+      - name: video
+        label: Video (optional)
+        description: Paste a YouTube, Vimeo or Figma link. It appears under the cover image.
+        type: string
+      - name: draft
+        label: Hide this post (draft)
+        type: boolean
+        default: false
+      - name: legacyUrl
+        type: string
+        hidden: true
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+          path: site/public/images/blog
+
+  - name: projects
+    label: Case studies
+    type: collection
+    path: site/src/content/projects
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [number, title, draft]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: number
+        label: Card number
+        description: Shown next to the title, e.g. 01
+        type: string
+        required: true
+      - name: order
+        label: Order on the home page
+        description: 1 shows first.
+        type: number
+        required: true
+      - name: summary
+        label: One-line summary
+        type: text
+      - name: shape
+        label: Card artwork
+        type: select
+        default: sun
+        options:
+          values:
+            - { name: sun, label: Sun disc }
+            - { name: halftone, label: Halftone sphere }
+            - { name: pearl, label: Pearl sphere }
+            - { name: cube, label: Cube }
+            - { name: rings, label: Offset rings }
+      - name: cover
+        label: Hero image (optional)
+        type: image
+        options:
+          media: images
+          path: site/public/images/work
+      - name: role
+        label: Role
+        type: string
+      - name: timeline
+        label: Timeline
+        type: string
+      - name: team
+        label: Team
+        type: string
+      - name: tools
+        label: Tools
+        type: string
+      - name: overview
+        label: Overview
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+      - name: problem
+        label: Problem
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+      - name: process
+        label: Process
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+      - name: figma
+        label: Figma link (shown in Process)
+        description: Paste the Figma share link for a file or prototype.
+        type: string
+      - name: solution
+        label: Solution
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+      - name: outcome
+        label: Outcome
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+      - name: metrics
+        label: Outcome metrics
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{value} {label}"
+        fields:
+          - name: value
+            label: Number
+            type: string
+          - name: label
+            label: What it measures
+            type: string
+      - name: video
+        label: Video (shown in Outcome)
+        description: YouTube, Vimeo or Figma link, or a video uploaded to Videos.
+        type: string
+      - name: reflection
+        label: Reflection
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+      - name: gallery
+        label: Gallery (optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            type: string
+          - name: caption
+            type: text
+          - name: video
+            label: Video
+            type: file
+            options:
+              media: media
+          - name: image
+            label: Image / poster
+            type: image
+            options:
+              media: images
+      - name: draft
+        label: Hide this case study
+        type: boolean
+        default: false
+      - name: body
+        label: Extra notes (optional, shown after Reflection)
+        type: rich-text
+        options: { format: markdown, media: images, path: site/public/images/work }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: site/src/data/settings.json
+    format: json
+    fields:
+      - name: name
+        type: string
+      - name: role
+        type: string
+      - name: spotColour
+        label: Spot colour
+        type: select
+        options:
+          values:
+            - { name: acid, label: Acid green }
+            - { name: vermilion, label: Vermilion }
+            - { name: ultramarine, label: Ultramarine }
+            - { name: pink, label: Fluoro pink }
+            - { name: mono, label: Black & white }
+      - name: email
+        label: Contact email
+        type: string
+      - name: location
+        type: string
+      - name: heroLine1
+        label: Headline line 1
+        type: string
+      - name: heroLine2
+        label: Headline line 2
+        type: string
+      - name: heroIntro
+        label: Intro under the headline
+        type: text
+      - name: aboutTitle
+        label: About heading
+        type: string
+      - name: about
+        label: About text
+        type: text
+      - name: skills
+        label: Skills
+        type: string
+        list: true
+      - name: portrait
+        label: Portrait
+        type: image
+        options:
+          media: images
+      - name: resumeUrl
+        label: Resume link
+        type: string
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
+      - name: formEndpoint
+        label: Contact form endpoint (optional)
+        description: Leave empty to send form messages through the visitor's email app.
+        type: string

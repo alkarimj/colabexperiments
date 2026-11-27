@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import WritingList from '../../components/WritingList.astro';
+import { getPosts } from '../../lib/content';
+const posts = await getPosts();
+---
+<Base title="Writing" description="Notes on design, AI and 3D.">
+  <section class="post-head wrap">
+    <p class="label muted">{posts.length} posts</p>
+    <h1 class="display">Writing</h1>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(64px,10vw,140px)">
+    <WritingList posts={posts} />
+  </section>
+</Base>

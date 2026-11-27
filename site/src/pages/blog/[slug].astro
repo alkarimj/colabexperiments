@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Embed from '../../components/Embed.astro';
+import WritingList from '../../components/WritingList.astro';
+import settings from '../../data/settings.json';
+import { render } from 'astro:content';
+import { getPosts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const more = posts.filter((p) => p.id !== post.id).slice(0, 3);
+const words = (post.body || '').split(/\s+/).length;
+const date = d.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={d.title} description={d.description} image={d.cover} type="article">
+  <article>
+    <header class="post-head wrap">
+      <a class="back label" href="/blog"><span aria-hidden="true">←</span> All writing</a>
+      <h1 class="display rise">{d.title}</h1>
+      <div class="post-meta label muted rise" style="--d:.15s">
+        <time datetime={d.date.toISOString().slice(0, 10)}>{date}</time>
+        <span>{Math.max(1, Math.round(words / 220))} min read</span>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="column">
+        {d.cover && <figure class="post-cover"><img src={d.cover} alt={d.coverAlt || ''} /></figure>}
+        {d.video && <div class="post-video"><Embed url={d.video} title={d.title} /></div>}
+        <div class="prose"><Content /></div>
+
+        <aside class="author-card" aria-label="About the author">
+          <div class="avatar">
+            {settings.portrait ? <img src={settings.portrait} alt="" /> : <div class="halftone"></div>}
+          </div>
+          <div>
+            <h2>{settings.name}</h2>
+            <p>{settings.heroIntro}</p>
+            <ul class="footer-links label">
+              <li><a href="/contact">Contact</a></li>
+              {settings.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="section wrap" aria-labelledby="more-title">
+      <div class="section-head"><h2 class="h2" id="more-title">Keep reading</h2></div>
+      <WritingList posts={more} />
+    </section>
+  )}
+</Base>

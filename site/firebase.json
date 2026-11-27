@@ -1,0 +1,227 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/homepagefinal",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "/#about",
+        "type": 301
+      },
+      {
+        "source": "/resume-download",
+        "destination": "https://drive.google.com/file/d/12l1bdVueGWpWOIxgrhhUD-SAG7zjrMbj/view?usp=sharing",
+        "type": 301
+      },
+      {
+        "source": "/augment-1",
+        "destination": "/work/alignment",
+        "type": 301
+      },
+      {
+        "source": "/augment",
+        "destination": "/work/augment",
+        "type": 301
+      },
+      {
+        "source": "/new-page-1-2",
+        "destination": "/work/emerging",
+        "type": 301
+      },
+      {
+        "source": "/new-page-1",
+        "destination": "/work/reinvention",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai",
+        "destination": "/work/motion-ai",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai/project-one-ephnc-5thh8",
+        "destination": "/work/motion-ai#tectonic",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai/project-one-ephnc-5thh8-b3wcg",
+        "destination": "/work/motion-ai#agnes",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai/project-one-ephnc-5thh8-b3wcg-ne7f9",
+        "destination": "/work/motion-ai#rareform",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai/project-one-ephnc-5thh8-b3wcg-ne7f9-3lp29",
+        "destination": "/work/motion-ai#bv",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai/project-one-ephnc-5thh8-b3wcg-ne7f9-3lp29-zzb8f",
+        "destination": "/work/motion-ai#souls",
+        "type": 301
+      },
+      {
+        "source": "/motion-ai/project-one-ephnc-5thh8-b3wcg-ne7f9-3lp29-zzb8f-dpllt",
+        "destination": "/work/motion-ai#furbe",
+        "type": 301
+      },
+      {
+        "source": "/new-page",
+        "destination": "/#work",
+        "type": 301
+      },
+      {
+        "source": "/upgrade",
+        "destination": "/#work",
+        "type": 301
+      },
+      {
+        "source": "/product-work",
+        "destination": "/#work",
+        "type": 301
+      },
+      {
+        "source": "/archive",
+        "destination": "/#work",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-one-kgrxm",
+        "destination": "/blog/delivering-design",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-three-lf73y",
+        "destination": "/blog/learning-and-teaching",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7-wr6yf-n3rs2-5npe5-94s5z-gwst8-h8dy7",
+        "destination": "/blog/convergence-ii",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7-wr6yf-n3rs2-5npe5-94s5z-gwst8",
+        "destination": "/blog/convergence-i",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7-wr6yf-n3rs2-5npe5-94s5z",
+        "destination": "/blog/alignment",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7-wr6yf-n3rs2-5npe5",
+        "destination": "/blog/measures-for-success-ii",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7-wr6yf-n3rs2",
+        "destination": "/blog/measuring-success-i",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7-wr6yf",
+        "destination": "/blog/memorable-voices-ii",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/blog-post-title-two-6wmw7",
+        "destination": "/blog/memorable-voices-i",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/modelling-tutorial-jg54s",
+        "destination": "/blog/3d-ml-workflow",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/rethinking-customer-support-triage-with-ai-a-case-study-for-subway-express",
+        "destination": "/blog/prototyping-an-ai-support-engine-part-1",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/ww9jhku5y6eacs4qccpavfx17wuo4p",
+        "destination": "/blog/design-ai-whats-next",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/revisiting",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog-1",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog-1/:slug",
+        "destination": "/blog/:slug",
+        "type": 301
+      },
+      {
+        "source": "/blog/artem-4bblb",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/marta-mf2rl",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/circle-llc75",
+        "destination": "/blog",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "/_astro/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(jpg|jpeg|png|gif|webp|svg|mp4|ico)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ]
+  }
+}

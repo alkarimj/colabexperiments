@@ -1,0 +1,19 @@
+---
+import settings from '../data/settings.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-ink" id="contact">
+  <div class="shape sun" aria-hidden="true"></div>
+  <div class="shape ring" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="display talk"><a href="/contact">Let’s<br />talk.</a></p>
+    <div class="footer-row label">
+      <ul class="footer-links">
+        {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+        {settings.links.map((l) => <li><a href={l.url} rel="me noopener" target="_blank">{l.label} ↗</a></li>)}
+        {settings.resumeUrl && <li><a href={settings.resumeUrl} target="_blank" rel="noopener">Resume ↗</a></li>}
+      </ul>
+      <span class="muted">© {year} {settings.name}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import settings from '../data/settings.json';
+const links = [
+  settings.email && { label: 'Email', url: `mailto:${settings.email}`, note: settings.email },
+  ...settings.links.map((l) => ({ ...l, note: '↗' })),
+  settings.resumeUrl && { label: 'Résumé', url: settings.resumeUrl, note: '↗' },
+].filter(Boolean) as { label: string; url: string; note: string }[];
+---
+<Base title="Contact" description={`Get in touch with ${settings.name}.`}>
+  <section class="post-head wrap">
+    <p class="label muted">Contact</p>
+    <h1 class="display">Say hello.</h1>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(64px,10vw,140px)">
+    <div class="contact-grid">
+      <ul class="contact-links">
+        {links.map((l) => (
+          <li><a href={l.url} target={l.url.startsWith('mailto:') ? undefined : '_blank'} rel="noopener"><span>{l.label}</span><span class="label">{l.note}</span></a></li>
+        ))}
+      </ul>
+      <form class="form" id="contact-form" action={settings.formEndpoint || undefined} method="post" data-email={settings.email} novalidate>
+        <div class="field"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label class="label" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label class="label" for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div><button class="btn" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button></div>
+        <p class="form-status label" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // With a form endpoint set (e.g. Formspree), post to it. Otherwise open the visitor's email app.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = form?.querySelector('.form-status') as HTMLElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    if ((data.get('_gotcha') as string)?.length) return;
+    const endpoint = form.getAttribute('action');
+    if (!endpoint) {
+      const to = form.dataset.email || '';
+      const subject = `Hello from ${data.get('name')}`;
+      const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = 'Opening your email app…';
+      return;
+    }
+    if (status) status.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      if (status) status.textContent = 'Thanks — message sent.';
+    } catch {
+      if (status) status.textContent = 'Something went wrong. Please email me directly.';
+    }
+  });
+</script>

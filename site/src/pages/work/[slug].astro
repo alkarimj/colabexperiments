@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardArt from '../../components/CardArt.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Embed from '../../components/Embed.astro';
+import { render } from 'astro:content';
+import { getProjects, md } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((p, i) => ({
+    params: { slug: p.id },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const meta = [['Role', d.role], ['Timeline', d.timeline], ['Team', d.team], ['Tools', d.tools]].filter(([, v]) => v);
+const has = (s?: string) => !!(s && s.trim());
+---
+<Base title={d.title} description={d.summary} image={d.cover}>
+  <section class="cs-hero wrap">
+    <a class="back label" href="/#work"><span aria-hidden="true">←</span> All work</a>
+    <div class="cs-hero-art fade-in" aria-hidden="true"><CardArt shape={d.shape} /></div>
+    <span class="num rise">{d.number}</span>
+    <h1 class="display rise" style="--d:.1s">{d.title}</h1>
+    {d.summary && <p class="summary rise" style="--d:.25s">{d.summary}</p>}
+    {meta.length > 0 && (
+      <div class="meta-cards rise" style="--d:.4s">
+        {meta.map(([k, v]) => <div class="meta-card"><span class="label">{k}</span><p>{v}</p></div>)}
+      </div>
+    )}
+    {d.cover && <figure class="cs-cover"><img src={d.cover} alt="" /></figure>}
+  </section>
+
+  <div class="wrap">
+    {has(d.overview) && <section class="cs-section"><h2>Overview</h2><div class="prose" set:html={md(d.overview)} /></section>}
+    {has(d.problem) && <section class="cs-section"><h2>Problem</h2><div class="prose" set:html={md(d.problem)} /></section>}
+    {(has(d.process) || has(d.figma)) && (
+      <section class="cs-section"><h2>Process</h2>
+        <div>
+          <div class="prose" set:html={md(d.process)} />
+          {has(d.figma) && <Embed url={d.figma} title={`${d.title} — Figma`} />}
+        </div>
+      </section>
+    )}
+    {has(d.solution) && <section class="cs-section"><h2>Solution</h2><div class="prose" set:html={md(d.solution)} /></section>}
+    {(has(d.outcome) || d.metrics.length > 0 || has(d.video)) && (
+      <section class="cs-section"><h2>Outcome</h2>
+        <div>
+          <div class="prose" set:html={md(d.outcome)} />
+          {d.metrics.length > 0 && (
+            <div class="metrics">{d.metrics.map((m) => <div class="metric"><strong>{m.value}</strong><span class="label">{m.label}</span></div>)}</div>
+          )}
+          {has(d.video) && <Embed url={d.video} title={`${d.title} — video`} />}
+        </div>
+      </section>
+    )}
+    {d.gallery.length > 0 && (
+      <section class="cs-section"><h2>Work</h2>
+        <div class="gallery">
+          {d.gallery.map((g) => (
+            <figure id={g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+              {g.video
+                ? <video src={g.video} poster={g.image} controls playsinline muted loop preload="none" aria-label={g.title}></video>
+                : g.image && <img src={g.image} alt={g.title} loading="lazy" />}
+              <figcaption><strong>{g.title}</strong>{g.caption && <span>{g.caption}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+    {has(d.reflection) && <section class="cs-section"><h2>Reflection</h2><div class="prose" set:html={md(d.reflection)} /></section>}
+    {project.body?.trim() && <section class="cs-section"><h2>Notes</h2><div class="prose"><Content /></div></section>}
+  </div>
+
+  {next && next.id !== project.id && (
+    <section class="next-project wrap" aria-labelledby="next-title">
+      <p class="label muted" id="next-title">Next project</p>
+      <div style="margin-top:20px"><ProjectCard title={next.data.title} number={next.data.number} shape={next.data.shape} href={`/work/${next.id}`} headingLevel="h2" /></div>
+    </section>
+  )}
+</Base>

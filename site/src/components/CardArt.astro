@@ -1,0 +1,12 @@
+---
+import Cube from './Cube.astro';
+interface Props { shape: 'sun' | 'halftone' | 'pearl' | 'cube' | 'rings' }
+const { shape } = Astro.props;
+---
+<div class:list={['card-art', `art-${shape}`]} aria-hidden="true">
+  {shape === 'sun' && (<><div class="shape sun"></div><div class="shape ring"></div></>)}
+  {shape === 'halftone' && (<><div class="shape sun"></div><div class="dot-sphere halftone"></div></>)}
+  {shape === 'pearl' && (<><div class="shape sun"></div><div class="shape pearl"></div></>)}
+  {shape === 'cube' && (<><div class="shape sun"></div><Cube /></>)}
+  {shape === 'rings' && (<><div class="shape sun"></div><div class="shape ring r1"></div><div class="shape ring r2"></div></>)}
+</div>

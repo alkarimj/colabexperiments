@@ -1,0 +1,16 @@
+---
+import CardArt from './CardArt.astro';
+interface Props { title: string; number: string; href: string; shape: any; headingLevel?: 'h2' | 'h3' }
+const { title, number, href, shape, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<a class="card" href={href}>
+  <div class="card-stage">
+    <CardArt shape={shape} />
+    <div class="card-dots"></div>
+  </div>
+  <div class="card-title">
+    <H>{title}</H>
+    <span class="num">{number}</span>
+  </div>
+</a>

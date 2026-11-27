@@ -1,0 +1,42 @@
+---
+// Turns a YouTube / Vimeo / Figma link (or a local video path) into an embed.
+interface Props { url?: string; title?: string; portrait?: boolean }
+const { url = '', title = 'Embedded media', portrait = false } = Astro.props;
+
+function parse(u: string) {
+  const s = u.trim();
+  if (!s) return null;
+  if (/\.(mp4|webm|mov)(\?|$)/i.test(s)) return { kind: 'video', src: s };
+  let x: URL;
+  try { x = new URL(s, 'https://local.invalid'); } catch { return null; }
+  const host = x.hostname.replace(/^www\./, '');
+  if (host === 'youtu.be') return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${x.pathname.slice(1)}` };
+  if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
+    const id = x.searchParams.get('v') || x.pathname.split('/').filter(Boolean).pop();
+    return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${id}` };
+  }
+  if (host === 'player.vimeo.com') return { kind: 'iframe', src: s };
+  if (host === 'vimeo.com') {
+    const parts = x.pathname.split('/').filter(Boolean);
+    const id = parts.find((p) => /^\d+$/.test(p));
+    const hash = parts[parts.indexOf(id!) + 1];
+    return { kind: 'iframe', src: `https://player.vimeo.com/video/${id}${hash && /^[a-f0-9]+$/.test(hash) ? `?h=${hash}` : ''}` };
+  }
+  if (host.endsWith('figma.com')) {
+    if (x.pathname.startsWith('/embed')) return { kind: 'figma', src: s };
+    return { kind: 'figma', src: `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(s)}` };
+  }
+  return { kind: 'iframe', src: s };
+}
+const e = parse(url);
+---
+{e && e.kind === 'video' && (
+  <div class:list={['embed', 'embed--native']}>
+    <video src={e.src} controls playsinline preload="metadata" aria-label={title}></video>
+  </div>
+)}
+{e && e.kind !== 'video' && (
+  <div class:list={['embed', { 'embed--figma': e.kind === 'figma', 'embed--portrait': portrait }]}>
+    <iframe src={e.src} title={title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
+  </div>
+)}

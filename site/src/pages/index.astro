@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import WritingList from '../components/WritingList.astro';
+import Cube from '../components/Cube.astro';
+import settings from '../data/settings.json';
+import { getPosts, getProjects } from '../lib/content';
+
+const projects = await getProjects();
+const posts = (await getPosts()).slice(0, 5);
+const paragraphs = settings.about.split(/\n\s*\n/);
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage wrap">
+      <div class="hero-art" aria-hidden="true">
+        <div class="shape sun fade-in float" style="--d:.1s"></div>
+        <div class="shape ring fade-in float" style="--d:.35s"></div>
+        <div class="dot-sphere halftone fade-in float-2" style="--d:.5s"></div>
+        <div class="shape pearl fade-in float-2" style="--d:.7s"></div>
+        <Cube class="fade-in float-3" style="--d:.85s" />
+      </div>
+      <div class="hero-copy">
+        <p class="label rise" style="--d:.05s">{settings.name} · {settings.role}</p>
+        <h1 class="display" id="hero-title">
+          <span class="rise" style="--d:.15s">{settings.heroLine1}</span>
+          <span class="rise" style="--d:.3s">{settings.heroLine2}</span>
+        </h1>
+        <p class="hero-intro rise" style="--d:.45s">{settings.heroIntro}</p>
+        <div class="hero-meta rise" style="--d:.6s">
+          <a class="btn" href="#work">See the work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="/contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band halftone" aria-hidden="true"></div>
+  <section class="section on-ink" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="work-title">Selected<br />work</h2>
+      </div>
+      <div class="work-grid">
+        {projects.map((p) => (
+          <ProjectCard title={p.data.title} number={p.data.number} shape={p.data.shape} href={`/work/${p.id}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="band band--up halftone" aria-hidden="true"></div>
+
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <div class="about-grid">
+      <div>
+        <p class="label muted">About</p>
+        <h2 class="h2" id="about-title">{settings.aboutTitle}</h2>
+        <div class="portrait">
+          {settings.portrait
+            ? <img src={settings.portrait} alt={`Portrait of ${settings.name}`} loading="lazy" />
+            : <div class="shape sun" aria-hidden="true"></div>}
+        </div>
+      </div>
+      <div class="about-text">
+        {paragraphs.map((p) => <p>{p}</p>)}
+        <ul class="skills label" aria-label="Skills">
+          {settings.skills.map((s) => <li>{s}</li>)}
+        </ul>
+        {settings.resumeUrl && <p style="margin-top:32px"><a class="btn btn--ghost" href={settings.resumeUrl} target="_blank" rel="noopener">Download résumé <span class="arrow" aria-hidden="true">↗</span></a></p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="writing" aria-labelledby="writing-title" style="padding-top:0">
+    <div class="section-head">
+      <h2 class="h2" id="writing-title">Writing</h2>
+      <a class="label" href="/blog">All writing <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <WritingList posts={posts} />
+  </section>
+</Base>
