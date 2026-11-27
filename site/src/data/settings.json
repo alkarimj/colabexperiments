@@ -8,11 +8,11 @@
   "heroLine2": "Design & 3D",
   "heroIntro": "Interaction designer and strategist working where generative AI, complex products and 3D storytelling meet.",
   "aboutTitle": "Designing for evolution.",
-  "about": "As an interaction designer and strategist, I work at the intersection of technology and human experience, delivering designs in complex domains including generative AI, machine learning, data engineering and financial markets.\n\nToday I use generative AI and low-code tools such as Bolt and Cursor to streamline workflows and help teams bring AI into their design process. My approach is rooted in a deep understanding of user needs, cultivated through early user-centric roles.\n\nBeyond product work I explore visual storytelling in 3D, creating stylised fashion films and organic motion work that feed back into my design practice.",
+  "about": "As an interaction designer and strategist, I work at the intersection of technology and human experience, delivering designs in complex domains including generative AI, machine learning, data engineering and financial markets.\n\nToday I design alongside AI agents and builders, using Claude and Claude Code, Lovable, Cursor, Bolt, v0 and Figma Make to move from idea to working prototype in hours rather than weeks, and to help teams bring AI into their own design process. My approach is rooted in a deep understanding of user needs, cultivated through early user-centric roles.\n\nBeyond product work I explore visual storytelling in 3D, creating stylised fashion films and organic motion work that feed back into my design practice.",
   "skills": [
     "Interaction design & strategy",
     "AI / ML integration in design workflows",
-    "Generative AI & low-code prototyping",
+    "AI prototyping (Claude, Lovable, Cursor, v0, Figma Make)",
     "Design discovery & facilitation",
     "Prototyping (Figma, Principle, Zeplin, Miro)",
     "Front-end understanding (HTML, CSS, JavaScript)",
