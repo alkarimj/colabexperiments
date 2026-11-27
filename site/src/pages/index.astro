@@ -4,9 +4,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import WritingList from '../components/WritingList.astro';
 import Cube from '../components/Cube.astro';
 import settings from '../data/settings.json';
-import { getPosts, getProjects } from '../lib/content';
+import { getPosts, getHomeProjects } from '../lib/content';
 
-const projects = await getProjects();
+const projects = await getHomeProjects();
 const posts = (await getPosts()).slice(0, 5);
 const paragraphs = settings.about.split(/\n\s*\n/);
 ---

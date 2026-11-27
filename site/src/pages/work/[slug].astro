@@ -3,19 +3,19 @@ import Base from '../../layouts/Base.astro';
 import CardArt from '../../components/CardArt.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Embed from '../../components/Embed.astro';
-import { render } from 'astro:content';
-import { getProjects, md } from '../../lib/content';
+import { getProjects, md, splitSections } from '../../lib/content';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((p, i) => ({
-    params: { slug: p.id },
-    props: { project: p, next: projects[(i + 1) % projects.length] },
-  }));
+  const home = projects.filter((p) => p.data.showOnHome);
+  return projects.map((p) => {
+    const i = home.findIndex((h) => h.id === p.id);
+    return { params: { slug: p.id }, props: { project: p, next: home[(i + 1) % home.length] } };
+  });
 }
 const { project, next } = Astro.props;
 const d = project.data;
-const { Content } = await render(project);
+const bodySections = splitSections(project.body);
 const meta = [['Role', d.role], ['Timeline', d.timeline], ['Team', d.team], ['Tools', d.tools]].filter(([, v]) => v);
 const has = (s?: string) => !!(s && s.trim());
 ---
@@ -57,6 +57,9 @@ const has = (s?: string) => !!(s && s.trim());
         </div>
       </section>
     )}
+    {bodySections.map((sec) => (
+      <section class="cs-section"><h2>{sec.heading}</h2><div class="prose" set:html={sec.html} /></section>
+    ))}
     {d.gallery.length > 0 && (
       <section class="cs-section"><h2>Work</h2>
         <div class="gallery">
@@ -72,7 +75,6 @@ const has = (s?: string) => !!(s && s.trim());
       </section>
     )}
     {has(d.reflection) && <section class="cs-section"><h2>Reflection</h2><div class="prose" set:html={md(d.reflection)} /></section>}
-    {project.body?.trim() && <section class="cs-section"><h2>Notes</h2><div class="prose"><Content /></div></section>}
   </div>
 
   {next && next.id !== project.id && (

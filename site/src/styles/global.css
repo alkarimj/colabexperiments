@@ -304,7 +304,7 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(4px); }
 @media (max-width: 860px) { .meta-cards { grid-template-columns: repeat(2, 1fr); } }
 
 .cs-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 80px); padding-block: clamp(48px, 7vw, 96px); border-top: 2px solid var(--ink); }
-.cs-section h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -.035em; font-size: clamp(32px, 4vw, 56px); line-height: .95; margin: 0; position: sticky; top: 96px; }
+.cs-section h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -.035em; font-size: clamp(30px, 3.4vw, 48px); line-height: .95; margin: 0; position: sticky; top: 96px; overflow-wrap: anywhere; hyphens: auto; }
 .cs-section .embed, .cs-section .metrics { margin-top: 32px; }
 @media (max-width: 860px) { .cs-section { grid-template-columns: 1fr; } .cs-section h2 { position: static; } }
 
@@ -336,7 +336,7 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(4px); }
    ========================================================================== */
 .prose { font-size: clamp(18px, 1.35vw, 20px); line-height: 1.7; }
 .prose > * + * { margin-top: 1.1em; }
-.prose p, .prose ul, .prose ol { margin-block: 0; }
+:where(.prose p, .prose ul, .prose ol) { margin-block: 0; }
 .prose > :first-child { margin-top: 0; }
 .prose h2, .prose h3, .prose h4 { font-weight: 900; letter-spacing: -.02em; line-height: 1.15; margin-top: 2em; margin-bottom: 0; }
 .prose h2 { font-size: 1.7em; text-transform: uppercase; letter-spacing: -.035em; }
@@ -347,6 +347,12 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(4px); }
 .prose strong { font-weight: 700; }
 .prose li + li { margin-top: .4em; }
 .prose img { border-radius: var(--radius); height: auto; margin-inline: auto; }
+/* Images on consecutive lines (one paragraph) sit side by side */
+.prose p:has(> img + img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; align-items: start; }
+.prose p:has(> img + img) br { display: none; }
+.prose p:has(> img + img) img { width: 100%; margin: 0; }
+.prose p:has(> img) + p > em:only-child, .prose p:has(> img) + p > strong:first-child { font-size: .9em; }
+.cs-section .prose h3, .cs-section .prose h4 { margin-top: 1.6em; }
 .prose figure { margin: 2em 0; }
 .prose figcaption { margin-top: 10px; }
 .prose blockquote {

@@ -81,22 +81,22 @@
       },
       {
         "source": "/new-page",
-        "destination": "/#work",
+        "destination": "/work/discovery",
         "type": 301
       },
       {
         "source": "/upgrade",
-        "destination": "/#work",
+        "destination": "/work/upgrade",
         "type": 301
       },
       {
         "source": "/product-work",
-        "destination": "/#work",
+        "destination": "/work/alignment",
         "type": 301
       },
       {
         "source": "/archive",
-        "destination": "/#work",
+        "destination": "/work/discovery",
         "type": 301
       },
       {

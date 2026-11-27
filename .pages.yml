@@ -204,12 +204,21 @@ content:
             type: image
             options:
               media: images
+      - name: showOnHome
+        label: Show a card on the home page
+        description: Turn off to keep the page online (by link) without a card.
+        type: boolean
+        default: true
       - name: draft
         label: Hide this case study
         type: boolean
         default: false
+      - name: legacyUrl
+        type: string
+        hidden: true
       - name: body
-        label: Extra notes (optional, shown after Reflection)
+        label: More sections
+        description: Start each section with a Heading 2 (its title appears in the left column). Shown after Outcome.
         type: rich-text
         options: { format: markdown, media: images, path: site/public/images/work }
 

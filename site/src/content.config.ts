@@ -45,7 +45,10 @@ const projects = defineCollection({
       video: z.string().optional(),
       image: z.string().optional(),
     })).optional().default([]),
+    // false = the page exists but has no card on the home page
+    showOnHome: z.boolean().optional().default(true),
     draft: z.boolean().optional().default(false),
+    legacyUrl: z.string().optional(),
   }),
 });
 

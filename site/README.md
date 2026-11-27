@@ -8,7 +8,7 @@ A static portfolio built with [Astro](https://astro.build), hosted on Firebase H
 2. Open the `colabexperiments` repository (branch `main`).
 3. Use the left sidebar:
    - **Blog posts**: *Add an entry*, fill in title, date, short description, optional cover image and video link, then write the post. Tick **Hide this post** to keep it as a draft.
-   - **Case studies**: one entry per card on the home page. Sections that you leave empty are hidden. Paste a Figma share link into **Figma link** and a YouTube or Vimeo link into **Video**.
+   - **Case studies**: one entry per page. Sections you leave empty are hidden. Paste a Figma share link into **Figma link** and a YouTube or Vimeo link into **Video**. Under **More sections**, start each section with a *Heading 2*; the six migrated case studies use this. Turn off **Show a card on the home page** to keep a page online by link only (Discovery and Upgrade are set up this way).
    - **Site settings**: name, headline, About text, skills, email, links, portrait, and the **spot colour** (acid green, vermilion, ultramarine, pink, or black and white).
 4. Click **Save**. Pages CMS commits the change to GitHub, and the GitHub Action publishes the site in about 2 minutes.
 
@@ -47,4 +47,4 @@ firebase emulators:start --only hosting --project demo-site   # test redirects l
 
 - Content: `src/content/blog/*.md`, `src/content/projects/*.md`, `src/data/settings.json`
 - Design tokens and the halftone technique: `src/styles/global.css`. The spot colour comes from `data-spot` on `<html>`.
-- `scripts/migrate-squarespace.mjs` converted the Squarespace backup (`../backup`) into markdown. It was run once and is kept for reference; running it again overwrites blog posts.
+- `scripts/migrate-squarespace.mjs` (blog) and `scripts/migrate-case-studies.mjs` (case studies) converted the Squarespace backup (`../backup`) into markdown. They were run once and are kept for reference; running them again overwrites the content files.
