@@ -5,7 +5,7 @@ A static portfolio built with [Astro](https://astro.build), hosted on Firebase H
 ## Everyday editing (no code)
 
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
-2. Open the `colabexperiments` repository (branch `main`).
+2. Open the `Karim-protfolio` repository (branch `main`).
 3. Use the left sidebar:
    - **Blog posts**: *Add an entry*, fill in title, date, short description, optional cover image and video link, then write the post. Tick **Hide this post** to keep it as a draft.
    - **Case studies**: one entry per page. Sections you leave empty are hidden. Paste a Figma share link into **Figma link** and a YouTube or Vimeo link into **Video**. Under **More sections**, start each section with a *Heading 2*; the six migrated case studies use this. Turn off **Show a card on the home page** to keep a page online by link only (Discovery and Upgrade are set up this way).
