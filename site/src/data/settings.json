@@ -2,7 +2,7 @@
   "name": "Alkarim Jadavji",
   "role": "Product designer & 3D creator",
   "spotColour": "acid",
-  "email": "hello@alkarimjadavji.com",
+  "email": "alkarim.jadavji@gmail.com",
   "location": "",
   "heroLine1": "Product",
   "heroLine2": "Design & 3D",
@@ -22,8 +22,14 @@
   "portrait": "",
   "resumeUrl": "https://drive.google.com/file/d/12l1bdVueGWpWOIxgrhhUD-SAG7zjrMbj/view?usp=sharing",
   "links": [
-    { "label": "GitHub", "url": "https://github.com/alkarimj" },
-    { "label": "Hugging Face", "url": "https://huggingface.co/alkarimj" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/alkarimj"
+    },
+    {
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/alkarimj"
+    }
   ],
   "formEndpoint": ""
 }

@@ -3,8 +3,8 @@ import '../styles/global.css';
 import settings from '../data/settings.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; image?: string; type?: string }
-const { title, description = settings.heroIntro, image, type = 'website' } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; type?: string; noindex?: boolean }
+const { title, description = settings.heroIntro, image, type = 'website', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
@@ -17,6 +17,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${settings.name} — Writing`} href="/rss.xml" />
     <meta property="og:type" content={type} />

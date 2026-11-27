@@ -27,9 +27,14 @@ Videos: paste a YouTube, Vimeo or Figma link into any *video* field. To host you
    The command adds a secret called `FIREBASE_SERVICE_ACCOUNT_<PROJECT_ID>` to GitHub and writes its own workflow files.
    Keep the two workflows already in `.github/workflows/` (they build from the `site/` folder), and either rename the secret to
    `FIREBASE_SERVICE_ACCOUNT` or change that name in both workflow files. Delete the duplicate workflows the command creates.
-3. **Pages CMS.** At app.pagescms.org, install the Pages CMS GitHub app on this repository. It reads `.pages.yml` at the repo root.
-4. **Domain.** In Firebase Hosting, click **Add custom domain**, add `www.alkarimjadavji.com` and `alkarimjadavji.com`, and copy the DNS records it gives you into your domain registrar.
-5. **Contact form (optional).** By default the form opens the visitor's email app. To receive messages without that step, create a free form at a service such as Formspree and paste its endpoint URL into **Site settings → Contact form endpoint**.
+3. **Case-study password.** In GitHub, open the repository → **Settings → Secrets and variables → Actions → New repository secret**. Name it `CASE_STUDY_PASSWORD` and enter the password visitors should use. The site won't publish without it, so protected case studies can never go out unencrypted. To change the password later, update the secret and re-run the latest deploy under the **Actions** tab. Visitors then need the new password.
+4. **Pages CMS.** At app.pagescms.org, install the Pages CMS GitHub app on this repository. It reads `.pages.yml` at the repo root.
+5. **Domain.** In Firebase Hosting, click **Add custom domain**, add `www.alkarimjadavji.com` and `alkarimjadavji.com`, and copy the DNS records it gives you into your domain registrar.
+6. **Contact form (optional).** By default the form opens the visitor's email app. To receive messages without that step, create a free form at a service such as Formspree and paste its endpoint URL into **Site settings → Contact form endpoint**.
+
+## Password-protected case studies
+
+Each case study has a **Password protected** switch, which is on by default and off for Motion & AI. On protected pages, everything below the title is encrypted when the site is built (AES-256, key derived from the password). The browser asks for the password and decrypts the page, and remembers it on that device. Protected pages are also hidden from search engines. This protects the text and the links to images. The image files themselves are public if someone already knows their exact address.
 
 ## Old URLs
 
@@ -41,7 +46,7 @@ Videos: paste a YouTube, Vimeo or Figma link into any *video* field. To host you
 cd site
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
+CASE_STUDY_PASSWORD='…' npm run build    # outputs to dist/ (the password is required)
 firebase emulators:start --only hosting --project demo-site   # test redirects locally
 ```
 

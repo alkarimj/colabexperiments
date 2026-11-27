@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import CardArt from '../../components/CardArt.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Embed from '../../components/Embed.astro';
+import PasswordGate from '../../components/PasswordGate.astro';
+import { START, END } from '../../integrations/protect.mjs';
 import { getProjects, md, splitSections } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -18,13 +20,20 @@ const d = project.data;
 const bodySections = splitSections(project.body);
 const meta = [['Role', d.role], ['Timeline', d.timeline], ['Team', d.team], ['Tools', d.tools]].filter(([, v]) => v);
 const has = (s?: string) => !!(s && s.trim());
+const locked = d.protected && import.meta.env.PROD;
 ---
-<Base title={d.title} description={d.summary} image={d.cover}>
+<Base title={d.title} description={d.protected ? `${d.title}, a password-protected case study.` : d.summary} image={d.protected ? undefined : d.cover} noindex={d.protected}>
   <section class="cs-hero wrap">
     <a class="back label" href="/#work"><span aria-hidden="true">←</span> All work</a>
     <div class="cs-hero-art fade-in" aria-hidden="true"><CardArt shape={d.shape} /></div>
     <span class="num rise">{d.number}</span>
     <h1 class="display rise" style="--d:.1s">{d.title}</h1>
+    {locked && <PasswordGate />}
+  </section>
+
+  <div id="cs-unlocked">
+  {locked && <Fragment set:html={START} />}
+  <div class="wrap cs-intro">
     {d.summary && <p class="summary rise" style="--d:.25s">{d.summary}</p>}
     {meta.length > 0 && (
       <div class="meta-cards rise" style="--d:.4s">
@@ -32,7 +41,7 @@ const has = (s?: string) => !!(s && s.trim());
       </div>
     )}
     {d.cover && <figure class="cs-cover"><img src={d.cover} alt="" /></figure>}
-  </section>
+  </div>
 
   <div class="wrap">
     {has(d.overview) && <section class="cs-section"><h2>Overview</h2><div class="prose" set:html={md(d.overview)} /></section>}
@@ -75,6 +84,8 @@ const has = (s?: string) => !!(s && s.trim());
       </section>
     )}
     {has(d.reflection) && <section class="cs-section"><h2>Reflection</h2><div class="prose" set:html={md(d.reflection)} /></section>}
+  </div>
+  {locked && <Fragment set:html={END} />}
   </div>
 
   {next && next.id !== project.id && (

@@ -28,6 +28,9 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          # Password for the protected case studies (Settings → Secrets and variables → Actions)
+          CASE_STUDY_PASSWORD: ${{ secrets.CASE_STUDY_PASSWORD }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

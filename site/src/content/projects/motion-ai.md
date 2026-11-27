@@ -35,5 +35,6 @@ gallery:
     caption: "A VFX trial using standard smartphone footage and pre-built assets."
     video: "/media/motion-ai/souls.mp4"
     image: "/media/motion-ai/souls.jpg"
+protected: false
 draft: false
 ---

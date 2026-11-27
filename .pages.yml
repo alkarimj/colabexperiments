@@ -204,6 +204,11 @@ content:
             type: image
             options:
               media: images
+      - name: protected
+        label: Password protected
+        description: Visitors need the case-study password to read past the title.
+        type: boolean
+        default: true
       - name: showOnHome
         label: Show a card on the home page
         description: Turn off to keep the page online (by link) without a card.

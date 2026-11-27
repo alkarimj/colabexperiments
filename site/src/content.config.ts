@@ -46,6 +46,8 @@ const projects = defineCollection({
       image: z.string().optional(),
     })).optional().default([]),
     // false = the page exists but has no card on the home page
+    // true = everything below the title needs the case-study password
+    protected: z.boolean().optional().default(true),
     showOnHome: z.boolean().optional().default(true),
     draft: z.boolean().optional().default(false),
     legacyUrl: z.string().optional(),
